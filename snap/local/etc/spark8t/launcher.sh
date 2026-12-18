@@ -2,7 +2,10 @@
 
 CURRENT_UID=$(id -u)
 CURRENT_GID=$(id -g)
-CURRENT_USER=$(id -un 2>/dev/null || echo "sparkuser")
+
+if ! CURRENT_USER=$(id -un 2>/dev/null); then
+    CURRENT_USER="sparkuser"
+fi
 
 # Clean username of special chars (like corporate email @ domains)
 CLEAN_USER=$(echo "$CURRENT_USER" | tr -cd '[:alnum:]_.-')
